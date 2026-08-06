@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Happy Birthday To Me 🎂</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#5b21b6,#2563eb,#ec4899,#7c3aed);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:90%;
+max-width:750px;
+padding:40px;
+text-align:center;
+background:rgba(255,255,255,.12);
+backdrop-filter:blur(15px);
+border-radius:30px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+color:#fff;
+z-index:2;
+}
+
+h1{
+font-size:55px;
+font-weight:900;
+}
+
+h2{
+margin-top:10px;
+font-size:34px;
+}
+
+.quote{
+margin-top:20px;
+font-size:18px;
+opacity:.9;
+}
+
+#countdown{
+margin:30px 0;
+font-size:35px;
+font-weight:bold;
+color:#ffe66d;
+}
+
+.cake{
+font-size:90px;
+margin:15px 0;
+animation:bounce 2s infinite;
+cursor:pointer;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+}
+
+button{
+padding:16px 40px;
+font-size:18px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+background:#fff;
+color:#6d28d9;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+}
+
+.footer{
+margin-top:25px;
+font-size:15px;
+opacity:.8;
+}
+
+.balloon{
+position:absolute;
+font-size:55px;
+bottom:-120px;
+animation:float linear infinite;
+}
+
+.balloon:nth-child(1){left:8%;animation-duration:8s;}
+.balloon:nth-child(2){left:25%;animation-duration:10s;}
+.balloon:nth-child(3){left:45%;animation-duration:9s;}
+.balloon:nth-child(4){left:65%;animation-duration:11s;}
+.balloon:nth-child(5){left:85%;animation-duration:8s;}
+
+@keyframes float{
+0%{transform:translateY(0);}
+100%{transform:translateY(-130vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+<div class="balloon">🎈</div>
+
+<div class="card">
+
+<h1>🎉 HAPPY BIRTHDAY 🎉</h1>
+
+<h2>TO ME 🎂</h2>
+
+<h2>Dhiraj Patil</h2>
+
+<p class="quote">
+✨ Another year older, another year wiser.<br>
+Here's to new dreams, success, happiness and unforgettable memories! ✨
+</p>
+
+<div id="countdown"></div>
+
+<div class="cake" onclick="celebrate()">
+🎂
+</div>
+
+<button onclick="celebrate()">
+Celebrate 🎉
+</button>
+
+<div class="footer">
+❤️ Thank You Too me❤️
+</div>
+
+</div>
+
+<script>
+
+function celebrate(){
+
+confetti({
+particleCount:300,
+spread:180,
+origin:{y:0.6}
+});
+
+}
+
+setInterval(()=>{
+confetti({
+particleCount:15,
+spread:70,
+origin:{
+x:Math.random(),
+y:Math.random()-0.2
+}
+});
+},2500);
+
+// Change the year if needed
+const birthday=new Date("August 7, 2026 00:00:00").getTime();
+
+const timer=setInterval(()=>{
+
+const now=new Date().getTime();
+
+const distance=birthday-now;
+
+if(distance<=0){
+
+document.getElementById("countdown").innerHTML="🎂 IT'S MY BIRTHDAY! 🎉";
+
+celebrate();
+
+clearInterval(timer);
+
+return;
+
+}
+
+const days=Math.floor(distance/(1000*60*60*24));
+const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+const minutes=Math.floor((distance%(1000*60*60))/(1000*60));
+const seconds=Math.floor((distance%(1000*60))/1000);
+
+document.getElementById("countdown").innerHTML=
+`${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+},1000);
+
+window.onload=celebrate;
+
+</script>
+
+</body>
+</html>
